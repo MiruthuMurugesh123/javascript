@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Practice typing, track your speed and accuracy, and improve with Typing Sprint.">
+  <meta name="theme-color" content="#10172b">
+  <title>Typing Sprint — Typing Speed Test</title>
+  <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Typing Sprint home"><span class="brand-mark">⌨</span><span>typing<span class="brand-accent">sprint</span></span></a>
+    <nav class="nav-links" aria-label="Main navigation"><a href="#test">Test</a><a href="#results">History</a><a href="#about">About</a></nav>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light and dark theme">☼</button>
+  </header>
+  <main id="home" class="page-shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="eyebrow"><span class="pulse-dot"></span> YOUR PERSONAL TYPING STUDIO</div>
+      <h1 id="hero-title">Find your <span>flow.</span><br>Build your speed.</h1>
+      <p class="hero-copy">A little practice. A little progress. Let's see how fast your fingers can fly.</p>
+      <div class="hero-stats"><div><strong id="hero-best">—</strong><span>Personal best</span></div><div><strong id="hero-tests">0</strong><span>Tests completed</span></div><div><strong id="hero-average">—</strong><span>Average WPM</span></div></div>
+    </section>
+
+    <section id="test" class="test-panel panel" aria-labelledby="test-heading">
+      <div class="section-heading"><div><p class="eyebrow">READY WHEN YOU ARE</p><h2 id="test-heading">Typing test</h2></div><span class="live-pill"><span class="pulse-dot"></span> Live test</span></div>
+      <div class="controls-row">
+        <div class="control-group"><label for="duration">Duration</label><select id="duration"><option value="15">15 seconds</option><option value="30" selected>30 seconds</option><option value="60">60 seconds</option><option value="120">120 seconds</option></select></div>
+        <div class="control-group"><label for="mode">Text mode</label><select id="mode"><option value="words">Words</option><option value="punctuation">Punctuation</option><option value="numbers">Numbers</option><option value="code">Programming keywords</option><option value="quotes">Quotes</option></select></div>
+        <button id="restart" class="btn btn-secondary" type="button" title="Restart test (Tab then Enter)">↻ Restart</button>
+      </div>
+      <div class="metrics" aria-live="polite"><div class="metric"><span>WPM</span><strong id="wpm">0</strong></div><div class="metric"><span>Accuracy</span><strong id="accuracy">100%</strong></div><div class="metric"><span>Time left</span><strong id="time-left">30s</strong></div><div class="metric"><span>Errors</span><strong id="errors">0</strong></div></div>
+      <div class="progress-track" aria-label="Test progress"><div id="progress" class="progress-fill"></div></div>
+      <div id="typing-text" class="typing-text" tabindex="0" aria-label="Typing passage. Focus here and type the displayed text."></div>
+      <label class="sr-only" for="typing-input">Type the displayed passage here</label><textarea id="typing-input" class="typing-input" rows="2" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" aria-describedby="typing-hint" placeholder="Click here and start typing…"></textarea>
+      <div class="test-footer"><span id="typing-hint">Start typing to begin the timer. Paste is disabled during the test. Press Tab + Enter to restart the test.</span><span id="test-status">Waiting for your first keystroke</span></div>
+      <button id="start-focus" class="btn btn-primary" type="button">Start typing <span>→</span></button>
+    </section>
+
+    <section id="result-card" class="panel result-panel hidden" aria-labelledby="result-heading">
+      <div class="section-heading"><div><p class="eyebrow">TEST COMPLETE</p><h2 id="result-heading">Your result</h2></div><span id="pb-badge" class="best-badge hidden">✦ Personal best!</span></div>
+      <div class="result-grid"><div class="result-main"><span>Net WPM</span><strong id="result-wpm">0</strong><small>words per minute</small></div><div class="result-item"><span>Raw WPM</span><strong id="result-raw">0</strong></div><div class="result-item"><span>Accuracy</span><strong id="result-accuracy">0%</strong></div><div class="result-item"><span>Correct</span><strong id="result-correct">0</strong></div><div class="result-item"><span>Incorrect</span><strong id="result-incorrect">0</strong></div><div class="result-item"><span>Extra</span><strong id="result-extra">0</strong></div><div class="result-item"><span>Missed</span><strong id="result-missed">0</strong></div></div>
+      <div class="chart-wrap"><h3>Typing consistency</h3><canvas id="consistency-chart" height="160" aria-label="Per-second typing speed graph"></canvas></div>
+      <div class="mistake-box"><h3>Character mistake map</h3><div id="mistake-map" class="mistake-map">No mistakes this round!</div></div>
+      <button id="result-restart" class="btn btn-primary" type="button">Try again ↗</button>
+    </section>
+
+    <section id="results" class="history-section panel" aria-labelledby="history-heading"><div class="section-heading"><div><p class="eyebrow">YOUR PRACTICE</p><h2 id="history-heading">History & personal bests</h2></div><button id="clear-history" class="btn btn-quiet" type="button">Clear history</button></div><div class="history-filter"><label for="history-filter">Filter by mode</label><select id="history-filter"><option value="all">All modes</option><option value="words">Words</option><option value="punctuation">Punctuation</option><option value="numbers">Numbers</option><option value="code">Programming keywords</option><option value="quotes">Quotes</option></select></div><div class="history-table-wrap"><table><thead><tr><th>Date</th><th>Mode</th><th>Duration</th><th>WPM</th><th>Accuracy</th></tr></thead><tbody id="history-body"><tr><td colspan="5" class="empty-row">Complete a test to see your history here.</td></tr></tbody></table></div></section>
+    <section id="about" class="about-section"><p class="eyebrow">SMALL STEPS, BIG PROGRESS</p><h2>How WPM is calculated</h2><p>Net WPM = (correct characters ÷ 5) ÷ test time in minutes. Accuracy compares correctly typed characters with total typed characters. This helps make your score meaningful.</p></section>
+  </main>
+  <footer class="site-footer"><span>Typing Sprint</span><span>Made with HTML · CSS · JavaScript</span></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
+
